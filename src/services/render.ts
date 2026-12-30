@@ -1,5 +1,15 @@
 import { anomalyLane, sourcePatterns, summary, verification } from "./logHunterService";
 
+const SITE = "https://anomaly.kineticgain.com";
+
+const DESCRIPTIONS: Record<string, string> = {
+  "/": "Anomaly Log Hunter: a demo, on synthetic sample data, of turning access-log anomalies and repeated fingerprints into traffic risk signals.",
+  "/anomaly-lane": "Anomaly lane demo: suspicious bursts by category, severity, source and block coverage, shown on synthetic sample data.",
+  "/source-patterns": "Source patterns demo: clustered traffic fingerprints with severity, ASN and request counts, shown on synthetic sample data.",
+  "/verification": "Release checks for the Anomaly Log Hunter demo, which runs on synthetic sample data.",
+  "/docs": "Routes and JSON outputs of the Anomaly Log Hunter demo, which runs on synthetic sample data."
+};
+
 function layout(title: string, activePath: string, body: string) {
   const nav = [
     { href: "/", label: "Overview" },
@@ -20,6 +30,8 @@ function layout(title: string, activePath: string, body: string) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${title}</title>
+    <meta name="description" content="${DESCRIPTIONS[activePath]}" />
+    <link rel="canonical" href="${SITE}${activePath === "/" ? "/" : `${activePath}/`}" />
     <style>
       :root {
         --bg: #08111b;
@@ -44,6 +56,18 @@ function layout(title: string, activePath: string, body: string) {
           linear-gradient(180deg, #06101a 0%, var(--bg) 100%);
       }
       a { color: inherit; text-decoration: none; }
+      .sample-note { margin: 18px 0 0; padding: 14px 18px; border-radius: 16px; border: 1px solid var(--watch); color: var(--text); font-size: 15px; line-height: 1.5; }
+      .sample-note strong { color: var(--watch); }
+      .table-wrap { overflow-x: auto; }
+      .panel, .hero, .metrics > *, .cols-2 > *, .depth-grid > *, .cols-3 > *, .section > * { min-width: 0; }
+      .section { grid-template-columns: minmax(0, 1fr); }
+      .panel, code, .footer-note { overflow-wrap: anywhere; }
+      @media (max-width: 600px) {
+        .shell { padding: 16px 14px 28px; }
+        .hero { padding: 22px 18px 24px; }
+        .hero h1 { font-size: 32px; line-height: 1.05; overflow-wrap: normal; }
+        .table th, .table td { overflow-wrap: normal; }
+      }
       .shell { max-width: 1280px; margin: 0 auto; padding: 28px 28px 40px; }
       .topbar {
         display: flex; justify-content: space-between; align-items: center; gap: 20px;
@@ -59,7 +83,7 @@ function layout(title: string, activePath: string, body: string) {
       .eyebrow {
         margin: 0 0 2px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: #93c9ff;
       }
-      .brand-title { margin: 0; font-size: 24px; font-weight: 700; }
+      .brand-title { margin: 0; line-height: 1.2; font-size: 24px; font-weight: 700; }
       .brand-subtitle { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
       nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: flex-end; }
       .nav-chip {
@@ -120,17 +144,18 @@ function layout(title: string, activePath: string, body: string) {
           <div class="brand-mark">AL</div>
           <div>
             <p class="eyebrow">Traffic Integrity</p>
-            <h1 class="brand-title">Anomaly Log Hunter</h1>
+            <p class="brand-title">Anomaly Log Hunter</p>
             <p class="brand-subtitle">Forensic visibility for suspicious traffic before it distorts incidents or growth signals.</p>
           </div>
         </div>
         <nav>${nav}</nav>
       </header>
+      <p class="sample-note" role="note"><strong>Synthetic sample data.</strong> Every event, source, ASN, request count, percentage and dollar figure on this site is made up for demonstration. None of it comes from a real network or customer.</p>
       ${body}
       <footer class="footer-note">
         Anomaly Log Hunter
         <span aria-hidden="true"> / </span>
-        <a href="http://anomaly.kineticgain.com/">anomaly.kineticgain.com</a>
+        <a href="https://anomaly.kineticgain.com/">anomaly.kineticgain.com</a>
         <span aria-hidden="true"> / </span>
         <a href="https://github.com/mizcausevic-dev/anomaly-log-hunter">GitHub</a>
         <span aria-hidden="true"> / </span>
@@ -173,11 +198,6 @@ function renderProductDepth() {
           <p class="section-copy">Shows which abuse class to suppress first, which route is most exposed, and whether the next action is block, monitor, escalate, or explain to the business.</p>
         </article>
       </div>
-      <article class="panel">
-        <p class="eyebrow">What these repos have in common</p>
-        <h2 class="section-title">Each Kinetic Gain surface converts operational exhaust into decision evidence.</h2>
-        <p class="section-copy">This repo follows the same pattern as the broader suite: model a messy operational lane, name the risk in buyer-readable language, attach an owner and next action, expose reusable JSON, and ship a static proof surface that can be reviewed without internal system access.</p>
-      </article>
     </section>`;
 }
 
@@ -242,16 +262,16 @@ export function renderOverview() {
           <p class="eyebrow">Coverage</p>
           <h2 class="section-title">What this repo makes legible</h2>
           <ul class="clean">
-            <li><strong>Scraper loops</strong> — commercial pages harvested at inhuman request velocity.</li>
-            <li><strong>Credential stuffing</strong> — replay behavior that should not blend into ordinary auth traffic.</li>
-            <li><strong>Synthetic referrals</strong> — sessions that look campaign-shaped until their fingerprints are clustered.</li>
+            <li><strong>Scraper loops</strong>: commercial pages harvested at inhuman request velocity.</li>
+            <li><strong>Credential stuffing</strong>: replay behavior that should not blend into ordinary auth traffic.</li>
+            <li><strong>Synthetic referrals</strong>: sessions that look campaign-shaped until their fingerprints are clustered.</li>
           </ul>
         </article>
       </div>
       <article class="panel">
         <p class="eyebrow">Source Patterns</p>
         <h2 class="section-title">The fingerprints most likely to distort incident and growth truth.</h2>
-        <table class="table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="table">
           <thead>
             <tr>
               <th>Fingerprint</th>
@@ -262,7 +282,7 @@ export function renderOverview() {
             </tr>
           </thead>
           <tbody>${signalMarkup}</tbody>
-        </table>
+        </table></div>
       </article>
     </section>`;
 
@@ -297,7 +317,7 @@ export function renderAnomalyLane() {
       <article class="panel">
         <p class="eyebrow">Log Events</p>
         <h2 class="section-title">Anomaly posture by category and source.</h2>
-        <table class="table">
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Table, scrolls sideways on small screens"><table class="table">
           <thead>
             <tr>
               <th>ID</th>
@@ -311,7 +331,7 @@ export function renderAnomalyLane() {
             </tr>
           </thead>
           <tbody>${rows}</tbody>
-        </table>
+        </table></div>
       </article>
     </section>`;
 
