@@ -121,7 +121,7 @@ function layout(title: string, activePath: string, body: string) {
       }
       .table th { color: #8fb6ea; font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; }
       .table td { color: #e9f1ff; font-size: 14px; line-height: 1.45; }
-      .badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; }
+      .badge { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 999px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.12em; white-space: nowrap; }
       .healthy { background: rgba(51, 214, 159, 0.14); color: var(--good); }
       .watch { background: rgba(240, 191, 84, 0.14); color: var(--watch); }
       .critical { background: rgba(255, 117, 143, 0.14); color: var(--bad); }
@@ -436,4 +436,8 @@ export function renderDocs() {
     </section>`;
 
   return layout("Anomaly Log Hunter - Docs", "/docs", body);
+}
+
+export function renderNotFound() {
+  return layout("Page not found", "/404.html", `<section><h1>Page not found</h1><p><a href="/" style="color:inherit;text-decoration:underline">Back to the overview</a></p></section>`);
 }
