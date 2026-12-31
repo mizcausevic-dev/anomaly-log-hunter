@@ -4,6 +4,7 @@ import { join } from "path";
 import {
   renderAnomalyLane,
   renderDocs,
+  renderNotFound,
   renderOverview,
   renderSourcePatterns,
   renderVerification
@@ -19,7 +20,8 @@ const routes = [
   { path: "anomaly-lane/index.html", content: renderAnomalyLane() },
   { path: "source-patterns/index.html", content: renderSourcePatterns() },
   { path: "verification/index.html", content: renderVerification() },
-  { path: "docs/index.html", content: renderDocs() }
+  { path: "docs/index.html", content: renderDocs() },
+  { path: "404.html", content: renderNotFound() }
 ];
 
 for (const route of routes) {
