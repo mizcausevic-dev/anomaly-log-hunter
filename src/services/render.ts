@@ -32,6 +32,7 @@ function layout(title: string, activePath: string, body: string) {
     <title>${title}</title>
     <meta name="description" content="${DESCRIPTIONS[activePath]}" />
     <link rel="canonical" href="${SITE}${activePath === "/" ? "/" : `${activePath}/`}" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230D0F12'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' text-anchor='middle' fill='%23F5F2EB'%3EKG%3C/text%3E%3C/svg%3E" />
     <style>
       :root {
         --bg: #08111b;
@@ -424,11 +425,11 @@ export function renderDocs() {
           <p class="eyebrow">API</p>
           <h2 class="section-title">Machine-readable outputs</h2>
           <ul class="clean">
-            <li><code>/api/dashboard/summary</code></li>
-            <li><code>/api/anomaly-lane</code></li>
-            <li><code>/api/source-patterns</code></li>
-            <li><code>/api/verification</code></li>
-            <li><code>/api/sample</code></li>
+            <li><a href="/api/dashboard/summary.json"><code>/api/dashboard/summary.json</code></a></li>
+            <li><a href="/api/anomaly-lane.json"><code>/api/anomaly-lane.json</code></a></li>
+            <li><a href="/api/source-patterns.json"><code>/api/source-patterns.json</code></a></li>
+            <li><a href="/api/verification.json"><code>/api/verification.json</code></a></li>
+            <li><a href="/api/sample.json"><code>/api/sample.json</code></a></li>
           </ul>
         </article>
       </div>
