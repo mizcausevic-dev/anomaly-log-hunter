@@ -8,6 +8,7 @@ import {
   renderSourcePatterns,
   renderVerification
 } from "../src/services/render";
+import { anomalyLane, payload, sourcePatterns, summary, verification } from "../src/services/logHunterService";
 
 const siteDir = join(process.cwd(), "site");
 
@@ -25,6 +26,20 @@ for (const route of routes) {
   const output = join(siteDir, route.path);
   mkdirSync(join(output, ".."), { recursive: true });
   writeFileSync(output, route.content, "utf8");
+}
+
+const api: Record<string, unknown> = {
+  "dashboard/summary": summary(),
+  "anomaly-lane": anomalyLane(),
+  "source-patterns": sourcePatterns(),
+  verification: verification(),
+  sample: payload()
+};
+
+for (const [name, value] of Object.entries(api)) {
+  const output = join(siteDir, "api", `${name}.json`);
+  mkdirSync(join(output, ".."), { recursive: true });
+  writeFileSync(output, JSON.stringify(value, null, 2), "utf8");
 }
 
 writeFileSync(
